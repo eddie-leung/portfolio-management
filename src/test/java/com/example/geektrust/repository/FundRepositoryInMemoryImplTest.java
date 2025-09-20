@@ -37,9 +37,9 @@ class FundRepositoryInMemoryImplTest {
     void setUp() {
         when(dataLoader.loadData(any(), eq(FundsEntity.class))).thenReturn(
                 new FundsEntity(
-                        new FundEntity("FUND1", new String[]{"STOCK1", "STOCK2"}),
-                        new FundEntity("FUND2", new String[]{"STOCK2", "STOCK3"}),
-                        new FundEntity("FUND3", new String[]{"STOCK2", "STOCK4"})
+                        new FundEntity("FUND1", "STOCK1", "STOCK2"),
+                        new FundEntity("FUND2", "STOCK2", "STOCK3"),
+                        new FundEntity("FUND3", "STOCK2", "STOCK4")
                 ));
 
         repository = new FundRepositoryInMemoryImpl(dataLoader, fundOverlappingCalculator, "data/data.json");
@@ -72,34 +72,37 @@ class FundRepositoryInMemoryImplTest {
     class AddStocksTest {
         @Test
         void shouldReturnTrue_whenAddingNewStocksToExistingFund() {
-            assertEquals(2, repository.getFundsByNames("FUND1").stream().findFirst().get().getStocks().size());
 
-            boolean result = repository.addStocks("FUND1", new Stock("STOCK3"), new Stock("STOCK4"));
+            String fundName = "FUND1";
+
+            assertEquals(2, repository.getFundsByNames(fundName).getFirst().getStocks().size());
+
+            boolean result = repository.addStocks(fundName, Stock.of("STOCK3"), Stock.of("STOCK4"));
 
             assertTrue(result);
-            assertEquals(4, repository.getFundsByNames("FUND1").stream().findFirst().get().getStocks().size());
+            assertEquals(4, repository.getFundsByNames(fundName).getFirst().getStocks().size());
         }
 
         @Test
         void shouldReturnTrue_whenAddingNewAndExistingStocksToExistingFund() {
-            assertEquals(2, repository.getFundsByNames("FUND1").stream().findFirst().get().getStocks().size());
+            assertEquals(2, repository.getFundsByNames("FUND1").getFirst().getStocks().size());
 
-            boolean result = repository.addStocks("FUND1", new Stock("STOCK1"), new Stock("STOCK3"));
+            boolean result = repository.addStocks("FUND1", Stock.of("STOCK1"), Stock.of("STOCK3"));
 
             assertTrue(result);
-            assertEquals(3, repository.getFundsByNames("FUND1").stream().findFirst().get().getStocks().size());
+            assertEquals(3, repository.getFundsByNames("FUND1").getFirst().getStocks().size());
         }
 
         @Test
         void shouldThrowIllegalArgumentException_whenFundDoesNotExist() {
             assertThrows(IllegalArgumentException.class, () ->
-                    repository.addStocks("INVALID_FUND", new Stock("STOCK1")));
+                    repository.addStocks("INVALID_FUND", Stock.of("STOCK1")));
         }
 
         @Test
         void shouldThrowIllegalArgumentException_whenFundNameIsNull() {
             assertThrows(IllegalArgumentException.class, () ->
-                    repository.addStocks(null, new Stock("STOCK1")));
+                    repository.addStocks(null, Stock.of("STOCK1")));
         }
 
         @Test

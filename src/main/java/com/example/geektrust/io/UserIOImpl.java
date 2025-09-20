@@ -2,25 +2,30 @@ package com.example.geektrust.io;
 
 import com.example.geektrust.io.request.Request;
 import lombok.SneakyThrows;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
+import java.io.FileNotFoundException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Scanner;
 
+@Component
 public class UserIOImpl implements UserIO {
 
     private static final String REQUEST_DELIMITER = " ";
 
-    private Scanner scanner;
-
-    public UserIOImpl() {
-        scanner = new Scanner(System.in);
-    }
+    private final Scanner scanner;
 
     @SneakyThrows
-    public UserIOImpl(String pathString) {
+    public UserIOImpl(@Value("${sample.input.file.path}") String pathString) {
         Path path = Paths.get(pathString);
+
+        if (!Files.exists(path)) {
+            throw new FileNotFoundException(pathString);
+        }
+
         scanner = new Scanner(Files.newInputStream(path));
     }
 

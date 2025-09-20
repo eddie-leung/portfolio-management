@@ -48,39 +48,4 @@ class StockTest {
             assertFalse(actualResult);
         }
     }
-
-    @Nested
-    @DisplayName("clone")
-    class CloneTest {
-
-        @Test
-        @DisplayName("successfully clones stock")
-        void shouldCloneStock() {
-            Stock stock = new Stock("Test Stock");
-
-            Stock clonedStock = stock.clone();
-
-            assertNotNull(clonedStock);
-        }
-
-        @Test
-        @DisplayName("cloned stock has same name as original")
-        void clonedStockHasSameName() {
-            Stock stock = new Stock("Test Stock");
-
-            Stock clonedStock = stock.clone();
-
-            assertEquals(stock.getName(), clonedStock.getName());
-        }
-
-        @Test
-        @DisplayName("cloned stock is different instance")
-        void clonedStockIsDifferentInstance() {
-            Stock stock = new Stock("Test Stock");
-
-            Stock clonedStock = stock.clone();
-
-            assertNotSame(stock, clonedStock);
-        }
-    }
 }

@@ -1,23 +1,23 @@
 package com.example.geektrust.io.request;
 
 import com.example.geektrust.service.PortfolioManager;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
+@AllArgsConstructor
 public class CurrentPortfolioRequestHandler implements RequestHandler {
 
-    @Autowired
-    private PortfolioManager portfolioManager;
+    private final PortfolioManager portfolioManager;
 
     @Override
     public void handle(Request request) {
-        String[] fundNames = request.getParameters();
+        String[] fundNames = request.parameters();
 
         if (!portfolioManager.containAllFunds(fundNames)) {
             throw new IllegalArgumentException("FUND_NOT_FOUND");
         }
 
-        portfolioManager.currentPortfolio(request.getParameters());
+        portfolioManager.currentPortfolio(request.parameters());
     }
 }

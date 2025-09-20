@@ -2,6 +2,7 @@ package com.example.geektrust.repository;
 
 import com.example.geektrust.calculator.FundOverlappingCalculator;
 import com.example.geektrust.entity.FundsEntity;
+import com.example.geektrust.io.UserOutput;
 import com.example.geektrust.model.Fund;
 import com.example.geektrust.model.Stock;
 import com.example.geektrust.utils.DataLoader;
@@ -24,11 +25,11 @@ import java.util.stream.Collectors;
 @Repository
 public class FundRepositoryInMemoryImpl implements FundRepository {
 
-    private DataLoader dataLoader;
+    private final DataLoader dataLoader;
 
-    private FundOverlappingCalculator fundOverlappingCalculator;
+    private final FundOverlappingCalculator fundOverlappingCalculator;
 
-    private Map<String, Fund> funds;
+    private final Map<String, Fund> funds;
 
     public FundRepositoryInMemoryImpl(DataLoader dataLoader,
                                       FundOverlappingCalculator fundOverlappingCalculator,
@@ -56,7 +57,7 @@ public class FundRepositoryInMemoryImpl implements FundRepository {
     public LinkedHashSet<Fund> getFundsByNames(String... fundNames) {
         Set<String> names = new LinkedHashSet<>(Arrays.asList(fundNames));
         return names.stream()
-                .map(name -> funds.get(name))
+                .map(funds::get)
                 .filter(Objects::nonNull)
                 .collect(Collectors.toCollection(LinkedHashSet::new));
     }
@@ -70,7 +71,7 @@ public class FundRepositoryInMemoryImpl implements FundRepository {
     public boolean addStocks(@NonNull String fundName, @NonNull Stock... stocks) {
         Fund fund = funds.get(fundName);
         if (fund == null) {
-            throw new IllegalArgumentException("Fund not found");
+            throw new IllegalArgumentException(UserOutput.FUND_NOT_FOUND.getText());
         }
         return fund.addStocks(stocks);
     }

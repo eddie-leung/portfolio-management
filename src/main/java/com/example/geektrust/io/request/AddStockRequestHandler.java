@@ -1,20 +1,20 @@
 package com.example.geektrust.io.request;
 
 import com.example.geektrust.service.PortfolioManager;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
 
 @Component
+@AllArgsConstructor
 public class AddStockRequestHandler implements RequestHandler {
 
-    @Autowired
-    private PortfolioManager portfolioManager;
+    private final PortfolioManager portfolioManager;
 
     @Override
     public void handle(Request request) {
-        String[] parameters = request.getParameters();
+        String[] parameters = request.parameters();
         portfolioManager.addStock(parameters[0], Arrays.copyOfRange(parameters, 1, parameters.length));
     }
 }

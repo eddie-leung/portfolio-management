@@ -1,27 +1,15 @@
 package com.example.geektrust.model;
 
-import lombok.Getter;
 import lombok.NonNull;
-import lombok.Value;
 import lombok.With;
 
 import java.util.Arrays;
 
-@Value
-@Getter
-public class Stock implements Overlappable, Cloneable {
-
-    @With
-    private String name;
+public record Stock(@With String name) implements Overlappable {
 
     @Override
     public boolean isOverlapping(@NonNull Overlappable overlappable) {
-        return this.getName().equals(overlappable.getName());
-    }
-
-    @Override
-    public Stock clone() {
-        return new Stock(this.getName());
+        return this.name().equals(overlappable.name());
     }
 
     public static Stock of(String name) {

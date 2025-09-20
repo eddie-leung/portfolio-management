@@ -19,13 +19,13 @@ public class CalculateOverlapRequestHandler implements RequestHandler {
 
     private static final DecimalFormat decimalFormat = new DecimalFormat("0.00%");
 
-    private PortfolioManager portfolioManager;
+    private final PortfolioManager portfolioManager;
 
-    private UserIO userIO;
+    private final UserIO userIO;
 
     @Override
     public void handle(Request request) {
-        String[] fundNames = request.getParameters();
+        String[] fundNames = request.parameters();
 
         if (!portfolioManager.containAllFunds(fundNames)) {
             throw new IllegalArgumentException("FUND_NOT_FOUND");

@@ -9,15 +9,10 @@ import java.util.SequencedSet;
 @Value
 public class Portfolio {
 
-    private SequencedSet<Fund> funds;
+    SequencedSet<Fund> funds;
 
     public Portfolio() {
         funds = new LinkedHashSet<>();
-    }
-
-    public Portfolio(@NonNull LinkedHashSet<Fund> funds) {
-        this();
-        this.funds.addAll(funds);
     }
 
     public void setFunds(@NonNull SequencedSet<Fund> fundsToSet) {

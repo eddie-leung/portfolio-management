@@ -5,26 +5,23 @@ import com.example.geektrust.model.Fund;
 import com.example.geektrust.model.Portfolio;
 import com.example.geektrust.model.Stock;
 import com.example.geektrust.repository.FundRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Stream;
 
 @Service
+@AllArgsConstructor
 public class PortfolioManagerImpl implements PortfolioManager {
 
     private final Portfolio portfolio = new Portfolio();
 
-    @Autowired
     private FundRepository fundRepository;
 
     @Override
     public void addStock(String fundName, String... stockNames) {
-        fundRepository.getFundsByNames(fundName)
-                .stream()
-                .findFirst()
-                .ifPresent(fund -> fund.addStocks(Stock.of(stockNames)));
+        fundRepository.addStocks(fundName, Stock.of(stockNames));
     }
 
     @Override

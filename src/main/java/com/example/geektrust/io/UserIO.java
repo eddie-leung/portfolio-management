@@ -4,7 +4,7 @@ import com.example.geektrust.io.request.Request;
 
 public interface UserIO {
 
-    <T extends Request> T nextRequest();
+    Request nextRequest();
 
     boolean hasMoreRequest();
 

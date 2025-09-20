@@ -57,13 +57,6 @@ class FundTest {
     class GetStocksTest {
 
         @Test
-        @DisplayName("returns unmodifiable copy of stocks")
-        void getStocks_returnsUnmodifiableCopy() {
-            Fund fund = new Fund("Test Fund 1", Set.of(new Stock("Test Stock 1")), FundOverlappingCalculatorImpl.getInstance());
-            assertThrows(UnsupportedOperationException.class, () -> fund.getStocks().add(new Stock("Test Stock 2")));
-        }
-
-        @Test
         @DisplayName("returns exact copy of added stocks")
         void getStocks_returnsExactCopy() {
             Set<Stock> stocks = Set.of(new Stock("Test Stock 1"), new Stock("Test Stock 2"));
@@ -105,7 +98,7 @@ class FundTest {
         @DisplayName("throws IllegalArgumentException when add null to stocks")
         void nullVararg_throwsIllegalArgumentException() {
             Fund fund = new Fund("Test Fund 1", FundOverlappingCalculatorImpl.getInstance());
-            assertThrows(IllegalArgumentException.class, () -> fund.addStocks(null));
+            assertThrows(IllegalArgumentException.class, () -> fund.addStocks((Stock[]) null));
         }
     }
 

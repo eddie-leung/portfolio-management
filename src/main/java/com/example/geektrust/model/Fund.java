@@ -8,16 +8,15 @@ import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Value
 public class Fund {
 
     public static final int DEFAULT_OVERLAPPING_PERCENTAGE_DECIMAL_PLACES = 2;
 
-    private String name;
-    private Set<Stock> stocks;
-    private FundOverlappingCalculator calculator;
+    String name;
+    Set<Stock> stocks;
+    FundOverlappingCalculator calculator;
 
     public Fund(@NonNull String name, @NonNull FundOverlappingCalculator calculator) {
         this.name = name;
@@ -28,12 +27,6 @@ public class Fund {
     public Fund(@NonNull String name, @NonNull Set<Stock> stocks, @NonNull FundOverlappingCalculator calculator) {
         this(name, calculator);
         this.stocks.addAll(stocks);
-    }
-
-    public Set<Stock> getStocks() {
-        return stocks.stream()
-                .map(Stock::clone)
-                .collect(Collectors.toUnmodifiableSet());
     }
 
     public boolean addStocks(@NonNull Stock... stocks) {

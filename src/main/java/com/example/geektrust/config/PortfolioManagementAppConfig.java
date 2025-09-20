@@ -1,21 +1,28 @@
 package com.example.geektrust.config;
 
-import com.example.geektrust.calculator.FundOverlappingCalculator;
-import com.example.geektrust.io.UserIO;
-import com.example.geektrust.io.UserIOImpl;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
+import com.example.geektrust.io.Operation;
+import com.example.geektrust.io.request.RequestHandler;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @Configuration
 public class PortfolioManagementAppConfig {
 
-    @Autowired
-    private FundOverlappingCalculator fundOverlappingCalculator;
-
     @Bean
-    public UserIO userIO(@Value("${sample.input.file.path}") String sampleInputFilePath) {
-        return sampleInputFilePath != null ? new UserIOImpl(sampleInputFilePath) : new UserIOImpl();
+    public Map<Operation, RequestHandler> requestHandlers(RequestHandler addStockRequestHandler,
+                                                          RequestHandler currentPortfolioRequestHandler,
+                                                          RequestHandler calculateOverlapRequestHandler) {
+
+        Map<Operation, RequestHandler> requestHandlers = new HashMap<>();
+
+        requestHandlers.put(Operation.ADD_STOCK, addStockRequestHandler);
+        requestHandlers.put(Operation.CURRENT_PORTFOLIO, currentPortfolioRequestHandler);
+        requestHandlers.put(Operation.CALCULATE_OVERLAP, calculateOverlapRequestHandler);
+        requestHandlers.put(Operation.OVERLAP_PERCENTAGE, calculateOverlapRequestHandler);
+
+        return requestHandlers;
     }
 }

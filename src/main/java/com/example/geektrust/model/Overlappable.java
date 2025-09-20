@@ -2,7 +2,7 @@ package com.example.geektrust.model;
 
 public interface Overlappable {
 
-    String getName();
+    String name();
 
     boolean isOverlapping(Overlappable overlappable);
 }
