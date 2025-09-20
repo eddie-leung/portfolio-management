@@ -33,7 +33,7 @@ public class UserIOImpl implements UserIO {
         String requestString = scanner.nextLine();
         String[] requestComponents = requestString.split(REQUEST_DELIMITER);
 
-        return Request.Builder.build(requestComponents);
+        return Request.of(requestComponents);
     }
 
     public boolean hasMoreRequest() {

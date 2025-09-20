@@ -27,23 +27,23 @@ class UserIOImplTest {
         Request request5 = userIO.nextRequest();
         Request request6 = userIO.nextRequest();
 
-        assertEquals(Operation.CURRENT_PORTFOLIO, request1.getSupportedFunction());
-        assertArrayEquals(new String[]{"AXIS_BLUECHIP", "ICICI_PRU_BLUECHIP", "UTI_NIFTY_INDEX"}, request1.parameters());
+        assertEquals(Operation.CURRENT_PORTFOLIO, request1.getOperation());
+        assertArrayEquals(new String[]{"AXIS_BLUECHIP", "ICICI_PRU_BLUECHIP", "UTI_NIFTY_INDEX"}, request1.getParameters());
 
-        assertEquals(Operation.CALCULATE_OVERLAP, request2.getSupportedFunction());
-        assertArrayEquals(new String[]{"MIRAE_ASSET_EMERGING_BLUECHIP"}, request2.parameters());
+        assertEquals(Operation.CALCULATE_OVERLAP, request2.getOperation());
+        assertArrayEquals(new String[]{"MIRAE_ASSET_EMERGING_BLUECHIP"}, request2.getParameters());
 
-        assertEquals(Operation.CALCULATE_OVERLAP, request3.getSupportedFunction());
-        assertArrayEquals(new String[]{"MIRAE_ASSET_LARGE_CAP"}, request3.parameters());
+        assertEquals(Operation.CALCULATE_OVERLAP, request3.getOperation());
+        assertArrayEquals(new String[]{"MIRAE_ASSET_LARGE_CAP"}, request3.getParameters());
 
-        assertEquals(Operation.ADD_STOCK, request4.getSupportedFunction());
-        assertArrayEquals(new String[]{"AXIS_BLUECHIP", "TCS"}, request4.parameters());
+        assertEquals(Operation.ADD_STOCK, request4.getOperation());
+        assertArrayEquals(new String[]{"AXIS_BLUECHIP", "TCS"}, request4.getParameters());
 
-        assertEquals(Operation.CALCULATE_OVERLAP, request5.getSupportedFunction());
-        assertArrayEquals(new String[]{"MIRAE_ASSET_EMERGING_BLUECHIP"}, request5.parameters());
+        assertEquals(Operation.CALCULATE_OVERLAP, request5.getOperation());
+        assertArrayEquals(new String[]{"MIRAE_ASSET_EMERGING_BLUECHIP"}, request5.getParameters());
 
-        assertEquals(Operation.OVERLAP_PERCENTAGE, request6.getSupportedFunction());
-        assertArrayEquals(new String[]{"MIRAE_ASSET_EMERGING_BLUECHIP"}, request6.parameters());
+        assertEquals(Operation.OVERLAP_PERCENTAGE, request6.getOperation());
+        assertArrayEquals(new String[]{"MIRAE_ASSET_EMERGING_BLUECHIP"}, request6.getParameters());
     }
 
     @Test

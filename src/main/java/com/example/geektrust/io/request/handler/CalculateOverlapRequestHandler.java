@@ -1,9 +1,11 @@
-package com.example.geektrust.io.request;
+package com.example.geektrust.io.request.handler;
 
 import com.example.geektrust.io.UserIO;
+import com.example.geektrust.io.request.Request;
 import com.example.geektrust.model.CalculateOverlappingStockOutcome;
 import com.example.geektrust.service.PortfolioManager;
 import lombok.AllArgsConstructor;
+import lombok.NonNull;
 import org.springframework.stereotype.Component;
 
 import java.text.DecimalFormat;
@@ -24,8 +26,8 @@ public class CalculateOverlapRequestHandler implements RequestHandler {
     private final UserIO userIO;
 
     @Override
-    public void handle(Request request) {
-        String[] fundNames = request.parameters();
+    public void handle(@NonNull Request request) {
+        String[] fundNames = request.getParameters();
 
         if (!portfolioManager.containAllFunds(fundNames)) {
             throw new IllegalArgumentException("FUND_NOT_FOUND");

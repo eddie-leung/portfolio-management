@@ -1,7 +1,7 @@
 package com.example.geektrust.config;
 
 import com.example.geektrust.io.Operation;
-import com.example.geektrust.io.request.RequestHandler;
+import com.example.geektrust.io.request.handler.RequestHandler;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

@@ -1,9 +1,19 @@
 package com.example.geektrust.io;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
 import java.util.stream.Stream;
 
+@AllArgsConstructor
+@Getter
 public enum Operation {
-    CURRENT_PORTFOLIO, CALCULATE_OVERLAP, OVERLAP_PERCENTAGE, ADD_STOCK;
+    CURRENT_PORTFOLIO(1),
+    CALCULATE_OVERLAP(1),
+    OVERLAP_PERCENTAGE(1),
+    ADD_STOCK(2);
+
+    private final int minimumNumberOfParameters;
 
     public String getInputRequest() {
         return this.name();

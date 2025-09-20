@@ -3,7 +3,7 @@ package com.example.geektrust;
 import com.example.geektrust.io.Operation;
 import com.example.geektrust.io.UserIO;
 import com.example.geektrust.io.request.Request;
-import com.example.geektrust.io.request.RequestHandler;
+import com.example.geektrust.io.request.handler.RequestHandler;
 import lombok.AllArgsConstructor;
 import org.springframework.boot.Banner;
 import org.springframework.boot.CommandLineRunner;
@@ -35,10 +35,10 @@ public class PortfolioManagementApp implements CommandLineRunner {
         while (userIO.hasMoreRequest()) {
             Request request = userIO.nextRequest();
             try {
-                RequestHandler requestHandler = requestHandlers.get(request.getSupportedFunction());
+                RequestHandler requestHandler = requestHandlers.get(request.getOperation());
 
                 if (requestHandler == null) {
-                   throw new IllegalArgumentException(format("Invalid operation %s", request.getSupportedFunction()));
+                   throw new IllegalArgumentException(format("Invalid operation %s", request.getOperation()));
                 }
 
                 requestHandler.handle(request);
