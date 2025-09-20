@@ -16,16 +16,14 @@ public class Fund {
 
     String name;
     Set<Stock> stocks;
-    FundOverlappingCalculator calculator;
 
-    public Fund(@NonNull String name, @NonNull FundOverlappingCalculator calculator) {
+    public Fund(@NonNull String name) {
         this.name = name;
         this.stocks = new HashSet<>();
-        this.calculator = calculator;
     }
 
-    public Fund(@NonNull String name, @NonNull Set<Stock> stocks, @NonNull FundOverlappingCalculator calculator) {
-        this(name, calculator);
+    public Fund(@NonNull String name, @NonNull Set<Stock> stocks) {
+        this(name);
         this.stocks.addAll(stocks);
     }
 
@@ -33,7 +31,7 @@ public class Fund {
         return this.stocks.addAll(List.of(stocks));
     }
 
-    public BigDecimal calculateOverlappingStock(@NonNull Fund fund) {
+    public BigDecimal calculateOverlappingStock(@NonNull Fund fund, @NonNull FundOverlappingCalculator calculator) {
         return calculator.calculateOverlappingStock(this.getStocks(), fund.getStocks());
     }
 }

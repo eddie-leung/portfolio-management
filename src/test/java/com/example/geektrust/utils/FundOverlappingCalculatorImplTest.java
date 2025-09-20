@@ -24,7 +24,7 @@ class FundOverlappingCalculatorImplTest {
             Set<Stock> stocks1 = Set.of(new Stock("Stock 1"), new Stock("Stock 2"), new Stock("Stock 3"));
             Set<Stock> stocks2 = Set.of(new Stock("Stock 2"), new Stock("Stock 3"), new Stock("Stock 4"));
 
-            BigDecimal actualResult = FundOverlappingCalculatorImpl.getInstance().calculateOverlappingStock(stocks1, stocks2);
+            BigDecimal actualResult = new FundOverlappingCalculatorImpl().calculateOverlappingStock(stocks1, stocks2);
 
             BigDecimal expected = new BigDecimal("0.6667");
             assertEquals(expected, actualResult);
@@ -36,7 +36,7 @@ class FundOverlappingCalculatorImplTest {
             Set<Stock> stocks1 = Set.of(new Stock("Stock 2"), new Stock("Stock 4"));
             Set<Stock> stocks2 = Set.of(new Stock("Stock 2"), new Stock("Stock 3"), new Stock("Stock 4"));
 
-            BigDecimal actualResult = FundOverlappingCalculatorImpl.getInstance().calculateOverlappingStock(stocks1, stocks2);
+            BigDecimal actualResult = new FundOverlappingCalculatorImpl().calculateOverlappingStock(stocks1, stocks2);
 
             BigDecimal expected = new BigDecimal("0.8000");
             assertEquals(expected, actualResult);
@@ -48,7 +48,7 @@ class FundOverlappingCalculatorImplTest {
             Set<Stock> stocks1 =  Set.of(new Stock("Stock 1"), new Stock("Stock 2"));
             Set<Stock> stocks2 = Set.of(new Stock("Stock 3"), new Stock("Stock 4"));
 
-            BigDecimal actualResult = FundOverlappingCalculatorImpl.getInstance().calculateOverlappingStock(stocks1, stocks2);
+            BigDecimal actualResult = new FundOverlappingCalculatorImpl().calculateOverlappingStock(stocks1, stocks2);
 
             assertEquals(BigDecimal.ZERO, actualResult);
         }
@@ -59,7 +59,7 @@ class FundOverlappingCalculatorImplTest {
             Set<Stock> stocks2 = Set.of(new Stock("Stock 2"));
 
             assertThrows(IllegalArgumentException.class, () ->
-                    FundOverlappingCalculatorImpl.getInstance().calculateOverlappingStock(null, stocks2));
+                    new FundOverlappingCalculatorImpl().calculateOverlappingStock(null, stocks2));
         }
 
         @Test
@@ -68,7 +68,7 @@ class FundOverlappingCalculatorImplTest {
             Set<Stock> stocks1 = Set.of();
 
             assertThrows(IllegalArgumentException.class, () ->
-                    FundOverlappingCalculatorImpl.getInstance().calculateOverlappingStock(stocks1, null));
+                    new FundOverlappingCalculatorImpl().calculateOverlappingStock(stocks1, null));
         }
 
         @Test
@@ -77,7 +77,7 @@ class FundOverlappingCalculatorImplTest {
             Set<Stock> stocks1 = Set.of();
             Set<Stock> stocks2 = Set.of();
 
-            assertEquals(BigDecimal.ZERO, FundOverlappingCalculatorImpl.getInstance().calculateOverlappingStock(stocks1, stocks2));
+            assertEquals(BigDecimal.ZERO, new FundOverlappingCalculatorImpl().calculateOverlappingStock(stocks1, stocks2));
         }
     }
 
@@ -90,7 +90,7 @@ class FundOverlappingCalculatorImplTest {
             Set<Stock> stocks1 = Set.of(new Stock("Stock 1"), new Stock("Stock 2"), new Stock("Stock 4"));
             Set<Stock> stocks2 = Set.of(new Stock("Stock 2"), new Stock("Stock 3"));
 
-            int actualResult = FundOverlappingCalculatorImpl.getInstance().getTotalNumberOfStocks(stocks1, stocks2);
+            int actualResult = new FundOverlappingCalculatorImpl().getTotalNumberOfStocks(stocks1, stocks2);
 
             assertEquals(5, actualResult);
         }
@@ -101,7 +101,7 @@ class FundOverlappingCalculatorImplTest {
             Set<Stock> stocks1 = Set.of();
             Set<Stock> stocks2 = Set.of();
 
-            int actualResult = FundOverlappingCalculatorImpl.getInstance().getTotalNumberOfStocks(stocks1, stocks2);
+            int actualResult = new FundOverlappingCalculatorImpl().getTotalNumberOfStocks(stocks1, stocks2);
 
             assertEquals(0, actualResult);
         }
@@ -112,9 +112,9 @@ class FundOverlappingCalculatorImplTest {
             Set<Stock> stocks = Set.of(new Stock("Stock 1"));
 
             assertThrows(IllegalArgumentException.class, () ->
-                    FundOverlappingCalculatorImpl.getInstance().getTotalNumberOfStocks(null, stocks));
+                    new FundOverlappingCalculatorImpl().getTotalNumberOfStocks(null, stocks));
             assertThrows(IllegalArgumentException.class, () ->
-                    FundOverlappingCalculatorImpl.getInstance().getTotalNumberOfStocks(stocks, null));
+                    new FundOverlappingCalculatorImpl().getTotalNumberOfStocks(stocks, null));
         }
     }
     
@@ -127,7 +127,7 @@ class FundOverlappingCalculatorImplTest {
             Set<Stock> stocks1 = Set.of(new Stock("Stock 1"), new Stock("Stock 2"), new Stock("Stock 3"));
             Set<Stock> stocks2 = Set.of(new Stock("Stock 2"), new Stock("Stock 3"), new Stock("Stock 4"), new Stock("Stock 5"));
 
-            int actualResult = FundOverlappingCalculatorImpl.getInstance().getNumberOfCommonStocks(stocks1, stocks2);
+            int actualResult = new FundOverlappingCalculatorImpl().getNumberOfCommonStocks(stocks1, stocks2);
 
             assertEquals(2, actualResult);
         }
@@ -138,7 +138,7 @@ class FundOverlappingCalculatorImplTest {
             Set<Stock> stocks1 = Set.of(new Stock("Stock 1"), new Stock("Stock 2"), new Stock("Stock 5"));
             Set<Stock> stocks2 = Set.of(new Stock("Stock 3"), new Stock("Stock 4"));
 
-            int actualResult = FundOverlappingCalculatorImpl.getInstance().getNumberOfCommonStocks(stocks1, stocks2);
+            int actualResult = new FundOverlappingCalculatorImpl().getNumberOfCommonStocks(stocks1, stocks2);
 
             assertEquals(0, actualResult);
         }
@@ -149,7 +149,7 @@ class FundOverlappingCalculatorImplTest {
             Set<Stock> stocks1 = Set.of();
             Set<Stock> stocks2 = Set.of();
 
-            int actualResult = FundOverlappingCalculatorImpl.getInstance().getNumberOfCommonStocks(stocks1, stocks2);
+            int actualResult = new FundOverlappingCalculatorImpl().getNumberOfCommonStocks(stocks1, stocks2);
 
             assertEquals(0, actualResult);
         }
@@ -160,7 +160,7 @@ class FundOverlappingCalculatorImplTest {
             Set<Stock> stocks1 = Set.of();
             Set<Stock> stocks2 = Set.of(new Stock("Stock 1"), new Stock("Stock 2"));
 
-            int actualResult = FundOverlappingCalculatorImpl.getInstance().getNumberOfCommonStocks(stocks1, stocks2);
+            int actualResult = new FundOverlappingCalculatorImpl().getNumberOfCommonStocks(stocks1, stocks2);
 
             assertEquals(0, actualResult);
         }
@@ -171,7 +171,7 @@ class FundOverlappingCalculatorImplTest {
             Set<Stock> stocks1 = Set.of(new Stock("Stock 1"), new Stock("Stock 2"));
             Set<Stock> stocks2 = Set.of();
 
-            int actualResult = FundOverlappingCalculatorImpl.getInstance().getNumberOfCommonStocks(stocks1, stocks2);
+            int actualResult = new FundOverlappingCalculatorImpl().getNumberOfCommonStocks(stocks1, stocks2);
 
             assertEquals(0, actualResult);
         }
@@ -182,9 +182,9 @@ class FundOverlappingCalculatorImplTest {
             Set<Stock> stocks = Set.of(new Stock("Stock 1"));
 
             assertThrows(IllegalArgumentException.class, () ->
-                    FundOverlappingCalculatorImpl.getInstance().getNumberOfCommonStocks(null, stocks));
+                    new FundOverlappingCalculatorImpl().getNumberOfCommonStocks(null, stocks));
             assertThrows(IllegalArgumentException.class, () ->
-                    FundOverlappingCalculatorImpl.getInstance().getNumberOfCommonStocks(stocks, null));
+                    new FundOverlappingCalculatorImpl().getNumberOfCommonStocks(stocks, null));
         }
     }
 }

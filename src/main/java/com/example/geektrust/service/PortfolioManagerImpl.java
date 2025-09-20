@@ -1,5 +1,6 @@
 package com.example.geektrust.service;
 
+import com.example.geektrust.calculator.FundOverlappingCalculator;
 import com.example.geektrust.model.CalculateOverlappingStockOutcome;
 import com.example.geektrust.model.Fund;
 import com.example.geektrust.model.Portfolio;
@@ -19,6 +20,8 @@ public class PortfolioManagerImpl implements PortfolioManager {
 
     private FundRepository fundRepository;
 
+    private FundOverlappingCalculator fundOverlappingCalculator;
+
     @Override
     public void addStock(String fundName, String... stockNames) {
         fundRepository.addStocks(fundName, Stock.of(stockNames));
@@ -37,7 +40,7 @@ public class PortfolioManagerImpl implements PortfolioManager {
                 .flatMap(inputFund ->
                         portfolio.getFunds().stream().map(
                                 portfolioFund -> new CalculateOverlappingStockOutcome(portfolioFund, inputFund,
-                                        portfolioFund.calculateOverlappingStock(inputFund)))
+                                        portfolioFund.calculateOverlappingStock(inputFund, fundOverlappingCalculator)))
                 ).toList();
     }
 

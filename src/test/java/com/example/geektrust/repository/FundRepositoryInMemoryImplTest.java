@@ -1,6 +1,5 @@
 package com.example.geektrust.repository;
 
-import com.example.geektrust.calculator.FundOverlappingCalculator;
 import com.example.geektrust.entity.FundEntity;
 import com.example.geektrust.entity.FundsEntity;
 import com.example.geektrust.model.Fund;
@@ -28,9 +27,6 @@ class FundRepositoryInMemoryImplTest {
     @Mock
     private DataLoader dataLoader;
 
-    @Mock
-    private FundOverlappingCalculator fundOverlappingCalculator;
-
     private FundRepositoryInMemoryImpl repository;
 
     @BeforeEach
@@ -42,7 +38,7 @@ class FundRepositoryInMemoryImplTest {
                         new FundEntity("FUND3", "STOCK2", "STOCK4")
                 ));
 
-        repository = new FundRepositoryInMemoryImpl(dataLoader, fundOverlappingCalculator, "data/data.json");
+        repository = new FundRepositoryInMemoryImpl(dataLoader, "data/data.json");
     }
 
     @Nested

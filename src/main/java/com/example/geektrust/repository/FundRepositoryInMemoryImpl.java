@@ -1,6 +1,5 @@
 package com.example.geektrust.repository;
 
-import com.example.geektrust.calculator.FundOverlappingCalculator;
 import com.example.geektrust.entity.FundsEntity;
 import com.example.geektrust.io.UserOutput;
 import com.example.geektrust.model.Fund;
@@ -27,15 +26,11 @@ public class FundRepositoryInMemoryImpl implements FundRepository {
 
     private final DataLoader dataLoader;
 
-    private final FundOverlappingCalculator fundOverlappingCalculator;
-
     private final Map<String, Fund> funds;
 
     public FundRepositoryInMemoryImpl(DataLoader dataLoader,
-                                      FundOverlappingCalculator fundOverlappingCalculator,
                                       @Value("${fund.data.file.path}") String fundDataFilePath) {
         this.dataLoader = dataLoader;
-        this.fundOverlappingCalculator = fundOverlappingCalculator;
 
         funds = init(fundDataFilePath);
     }
@@ -49,7 +44,7 @@ public class FundRepositoryInMemoryImpl implements FundRepository {
 
         return Arrays.stream(fundsEntity.funds()).map(fundEntity -> {
             Set<Stock> stocks = Arrays.stream(fundEntity.stocks()).map(Stock::new).collect(Collectors.toSet());
-            return Map.entry(fundEntity.name(), new Fund(fundEntity.name(), stocks, fundOverlappingCalculator));
+            return Map.entry(fundEntity.name(), new Fund(fundEntity.name(), stocks));
         }).collect(Collectors.toMap(Entry::getKey, Entry::getValue));
     }
 

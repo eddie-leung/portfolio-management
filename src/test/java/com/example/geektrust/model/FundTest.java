@@ -20,7 +20,7 @@ class FundTest {
         @Test
         @DisplayName("Return Fund object when input is valid with stocks")
         void constructor_returnsFundObjectWhenInputIsValidWithStocks() {
-            Fund fund = new Fund("Test Fund 1", Set.of(new Stock("Test Stock 1")), FundOverlappingCalculatorImpl.getInstance());
+            Fund fund = new Fund("Test Fund 1", Set.of(new Stock("Test Stock 1")));
             assertEquals("Test Fund 1", fund.getName());
             assertEquals(Set.of(new Stock("Test Stock 1")), fund.getStocks());
         }
@@ -28,7 +28,7 @@ class FundTest {
         @Test
         @DisplayName("Return Fund object when input is valid without passing stocks")
         void constructor_returnsFundObjectWhenInputIsValidWithoutPassingStocks() {
-            Fund fund = new Fund("Test Fund 1", FundOverlappingCalculatorImpl.getInstance());
+            Fund fund = new Fund("Test Fund 1");
             assertEquals("Test Fund 1", fund.getName());
             assertTrue(fund.getStocks().isEmpty());
         }
@@ -36,13 +36,13 @@ class FundTest {
         @Test
         @DisplayName("Throws IllegalArgumentException when name is null")
         void constructor_oneArg_nullName_throwsIllegalArgumentException() {
-            assertThrows(IllegalArgumentException.class, () -> new Fund(null, FundOverlappingCalculatorImpl.getInstance()));
+            assertThrows(IllegalArgumentException.class, () -> new Fund(null));
         }
 
         @Test
         @DisplayName("Throws IllegalArgumentException when name is null")
         void constructor_twoArgs_nullName_throwsIllegalArgumentException() {
-            assertThrows(IllegalArgumentException.class, () -> new Fund(null, Set.of(), FundOverlappingCalculatorImpl.getInstance()));
+            assertThrows(IllegalArgumentException.class, () -> new Fund(null, Set.of()));
         }
 
         @Test
@@ -60,14 +60,14 @@ class FundTest {
         @DisplayName("returns exact copy of added stocks")
         void getStocks_returnsExactCopy() {
             Set<Stock> stocks = Set.of(new Stock("Test Stock 1"), new Stock("Test Stock 2"));
-            Fund fund = new Fund("Test Fund 1", stocks, FundOverlappingCalculatorImpl.getInstance());
+            Fund fund = new Fund("Test Fund 1", stocks);
             assertEquals(stocks, fund.getStocks());
         }
 
         @Test
         @DisplayName("returns empty set when no stocks added")
         void getStocks_returnsEmptySetWhenNoStocksAdded() {
-            Fund fund = new Fund("Test Fund 1", FundOverlappingCalculatorImpl.getInstance());
+            Fund fund = new Fund("Test Fund 1");
             assertTrue(fund.getStocks().isEmpty());
         }
     }
@@ -79,7 +79,7 @@ class FundTest {
         @Test
         @DisplayName("adds unique stocks and returns true when set changes")
         void addsUnique_returnsTrue() {
-            Fund fund = new Fund("Test Fund 1", FundOverlappingCalculatorImpl.getInstance());
+            Fund fund = new Fund("Test Fund 1");
             boolean changed = fund.addStocks(new Stock("Test Stock 1"), new Stock("Test Stock 2"));
             assertTrue(changed);
             assertEquals(Set.of(new Stock("Test Stock 1"), new Stock("Test Stock 2")), fund.getStocks());
@@ -88,7 +88,7 @@ class FundTest {
         @Test
         @DisplayName("adding only duplicates returns false")
         void addingDuplicates_returnsFalse() {
-            Fund fund = new Fund("Test Fund 1", Set.of(new Stock("Test Stock 1")), FundOverlappingCalculatorImpl.getInstance());
+            Fund fund = new Fund("Test Fund 1", Set.of(new Stock("Test Stock 1")));
             boolean changed = fund.addStocks(new Stock("Test Stock 1"));
             assertFalse(changed);
             assertEquals(Set.of(new Stock("Test Stock 1")), fund.getStocks());
@@ -97,7 +97,7 @@ class FundTest {
         @Test
         @DisplayName("throws IllegalArgumentException when add null to stocks")
         void nullVararg_throwsIllegalArgumentException() {
-            Fund fund = new Fund("Test Fund 1", FundOverlappingCalculatorImpl.getInstance());
+            Fund fund = new Fund("Test Fund 1");
             assertThrows(IllegalArgumentException.class, () -> fund.addStocks((Stock[]) null));
         }
     }
@@ -109,35 +109,35 @@ class FundTest {
         @Test
         @DisplayName("returns 0 when no stocks overlap")
         void noOverlap_returnsZero() {
-            Fund fund1 = new Fund("Test Fund 1", Set.of(new Stock("Stock 1"), new Stock("Stock 2")), FundOverlappingCalculatorImpl.getInstance());
-            Fund fund2 = new Fund("Test Fund 2", Set.of(new Stock("Stock 3"), new Stock("Stock 4")), FundOverlappingCalculatorImpl.getInstance());
+            Fund fund1 = new Fund("Test Fund 1", Set.of(new Stock("Stock 1"), new Stock("Stock 2")));
+            Fund fund2 = new Fund("Test Fund 2", Set.of(new Stock("Stock 3"), new Stock("Stock 4")));
 
-            assertEquals(BigDecimal.ZERO, fund1.calculateOverlappingStock(fund2));
+            assertEquals(BigDecimal.ZERO, fund1.calculateOverlappingStock(fund2, new FundOverlappingCalculatorImpl()));
         }
 
         @Test
         @DisplayName("returns 0.5000 when half of stocks overlap")
         void partialOverlap_returnsFiftyPercent() {
-            Fund fund1 = new Fund("Test Fund 1", Set.of(new Stock("Stock 1"), new Stock("Stock 2")), FundOverlappingCalculatorImpl.getInstance());
-            Fund fund2 = new Fund("Test Fund 2", Set.of(new Stock("Stock 1"), new Stock("Stock 3")), FundOverlappingCalculatorImpl.getInstance());
+            Fund fund1 = new Fund("Test Fund 1", Set.of(new Stock("Stock 1"), new Stock("Stock 2")));
+            Fund fund2 = new Fund("Test Fund 2", Set.of(new Stock("Stock 1"), new Stock("Stock 3")));
 
-            assertEquals(new BigDecimal("0.5000"), fund1.calculateOverlappingStock(fund2));
+            assertEquals(new BigDecimal("0.5000"), fund1.calculateOverlappingStock(fund2, new FundOverlappingCalculatorImpl()));
         }
 
         @Test
         @DisplayName("returns 1 when all stocks overlap")
         void fullOverlap_returnsHundredPercent() {
-            Fund fund1 = new Fund("Test Fund 1", Set.of(new Stock("Stock 1"), new Stock("Stock 2")), FundOverlappingCalculatorImpl.getInstance());
-            Fund fund2 = new Fund("Test Fund 2", Set.of(new Stock("Stock 1"), new Stock("Stock 2")), FundOverlappingCalculatorImpl.getInstance());
+            Fund fund1 = new Fund("Test Fund 1", Set.of(new Stock("Stock 1"), new Stock("Stock 2")));
+            Fund fund2 = new Fund("Test Fund 2", Set.of(new Stock("Stock 1"), new Stock("Stock 2")));
 
-            assertEquals(new BigDecimal("1.0000"), fund1.calculateOverlappingStock(fund2));
+            assertEquals(new BigDecimal("1.0000"), fund1.calculateOverlappingStock(fund2, new FundOverlappingCalculatorImpl()));
         }
 
         @Test
         @DisplayName("throws IllegalArgumentException when mutualFund is null")
         void nullMutualFund_throwsIllegalArgumentException() {
-            Fund fund = new Fund("Test Fund 1", FundOverlappingCalculatorImpl.getInstance());
-            assertThrows(IllegalArgumentException.class, () -> fund.calculateOverlappingStock(null));
+            Fund fund = new Fund("Test Fund 1");
+            assertThrows(IllegalArgumentException.class, () -> fund.calculateOverlappingStock(null, new FundOverlappingCalculatorImpl()));
         }
     }
 

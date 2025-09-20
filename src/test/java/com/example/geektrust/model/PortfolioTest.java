@@ -1,6 +1,5 @@
 package com.example.geektrust.model;
 
-import com.example.geektrust.calculator.FundOverlappingCalculatorImpl;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -25,7 +24,7 @@ class PortfolioTest {
         @DisplayName("should successfully add a single fund")
         void shouldSuccessfullyAddSingleFund() {
             Portfolio portfolio = new Portfolio();
-            Fund fund = new Fund("Fund 1", FundOverlappingCalculatorImpl.getInstance());
+            Fund fund = new Fund("Fund 1");
             SequencedSet<Fund> funds = new LinkedHashSet<>();
             funds.add(fund);
 
@@ -39,8 +38,8 @@ class PortfolioTest {
         @DisplayName("should successfully add multiple funds")
         void shouldSuccessfullyAddMultipleMultipleFunds() {
             Portfolio portfolio = new Portfolio();
-            Fund fund1 = new Fund("Fund 1", FundOverlappingCalculatorImpl.getInstance());
-            Fund fund2 = new Fund("Fund 2", FundOverlappingCalculatorImpl.getInstance());
+            Fund fund1 = new Fund("Fund 1");
+            Fund fund2 = new Fund("Fund 2");
             SequencedSet<Fund> funds = new LinkedHashSet<>();
             funds.add(fund1);
             funds.add(fund2);
@@ -72,9 +71,9 @@ class PortfolioTest {
             @DisplayName("should return all elements in the same order")
             void shouldReturnAllElements() {
                 Portfolio portfolio = new Portfolio();
-                Fund fund1 = new Fund("FUND1", FundOverlappingCalculatorImpl.getInstance());
-                Fund fund2 = new Fund("FUND2", FundOverlappingCalculatorImpl.getInstance());
-                Fund fund3 = new Fund("FUND3", FundOverlappingCalculatorImpl.getInstance());
+                Fund fund1 = new Fund("FUND1");
+                Fund fund2 = new Fund("FUND2");
+                Fund fund3 = new Fund("FUND3");
                 SequencedSet<Fund> funds = new LinkedHashSet<>();
                 funds.add(fund1);
                 funds.add(fund2);

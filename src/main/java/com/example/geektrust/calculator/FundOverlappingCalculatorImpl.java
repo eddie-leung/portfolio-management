@@ -13,10 +13,6 @@ public class FundOverlappingCalculatorImpl implements FundOverlappingCalculator 
 
     private static final int DEFAULT_OVERLAPPING_PERCENTAGE_DECIMAL_PLACES = 4;
 
-    private static final FundOverlappingCalculator INSTANCE = new FundOverlappingCalculatorImpl();
-
-    private FundOverlappingCalculatorImpl() {}
-
     public BigDecimal calculateOverlappingStock(@NonNull Set<Stock> stocks1, @NonNull Set<Stock> stocks2) {
         if (stocks1.isEmpty() || stocks2.isEmpty()) {
             return BigDecimal.ZERO;
@@ -40,9 +36,5 @@ public class FundOverlappingCalculatorImpl implements FundOverlappingCalculator 
                 (totalNumberOfCommonStocks, stock) ->
                         stocks2.stream().anyMatch(stock::isOverlapping) ? ++ totalNumberOfCommonStocks : totalNumberOfCommonStocks,
                 Integer::sum);
-    }
-
-    public static FundOverlappingCalculator getInstance() {
-        return INSTANCE;
     }
 }
