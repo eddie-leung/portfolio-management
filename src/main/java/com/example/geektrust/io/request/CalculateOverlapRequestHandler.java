@@ -1,0 +1,46 @@
+package com.example.geektrust.io.request;
+
+import com.example.geektrust.io.UserIO;
+import com.example.geektrust.model.CalculateOverlappingStockOutcome;
+import com.example.geektrust.service.PortfolioManager;
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Component;
+
+import java.text.DecimalFormat;
+import java.util.List;
+
+import static java.lang.String.format;
+
+@Component
+@AllArgsConstructor
+public class CalculateOverlapRequestHandler implements RequestHandler {
+
+    private static final String MESSAGE_FORMAT = "%s %s %s";
+
+    private static final DecimalFormat decimalFormat = new DecimalFormat("0.00%");
+
+    private PortfolioManager portfolioManager;
+
+    private UserIO userIO;
+
+    @Override
+    public void handle(Request request) {
+        String[] fundNames = request.getParameters();
+
+        if (!portfolioManager.containAllFunds(fundNames)) {
+            throw new IllegalArgumentException("FUND_NOT_FOUND");
+        }
+
+        List<CalculateOverlappingStockOutcome> outcomes = portfolioManager.calculateOverlappingStocks(fundNames);
+
+        outcomes.forEach(outcome ->
+                userIO.displayMessage(formatOutput(outcome)));
+    }
+
+    private String formatOutput(CalculateOverlappingStockOutcome outcome) {
+        return format(MESSAGE_FORMAT,
+                outcome.fundInput().getName(),
+                outcome.fundInPortfolio().getName(),
+                decimalFormat.format(outcome.overlappingStockValue()));
+    }
+}

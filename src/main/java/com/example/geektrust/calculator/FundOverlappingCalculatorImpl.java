@@ -1,12 +1,14 @@
-package com.example.geektrust.utils;
+package com.example.geektrust.calculator;
 
 import com.example.geektrust.model.Stock;
 import lombok.NonNull;
+import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Set;
 
+@Component
 public class FundOverlappingCalculatorImpl implements FundOverlappingCalculator {
 
     private static final int DEFAULT_OVERLAPPING_PERCENTAGE_DECIMAL_PLACES = 4;

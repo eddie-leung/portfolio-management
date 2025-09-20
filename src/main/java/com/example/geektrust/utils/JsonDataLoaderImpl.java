@@ -1,10 +1,12 @@
 package com.example.geektrust.utils;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.stereotype.Component;
 
 import java.io.File;
 import java.io.IOException;
 
+@Component
 public class JsonDataLoaderImpl implements DataLoader {
 
     @Override

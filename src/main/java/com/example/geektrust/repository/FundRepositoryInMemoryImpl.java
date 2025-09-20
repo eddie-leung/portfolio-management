@@ -1,47 +1,77 @@
 package com.example.geektrust.repository;
 
+import com.example.geektrust.calculator.FundOverlappingCalculator;
 import com.example.geektrust.entity.FundsEntity;
 import com.example.geektrust.model.Fund;
 import com.example.geektrust.model.Stock;
 import com.example.geektrust.utils.DataLoader;
-import com.example.geektrust.utils.FundOverlappingCalculatorImpl;
 import lombok.NonNull;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Repository;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+@Repository
 public class FundRepositoryInMemoryImpl implements FundRepository {
 
-    private static final String DEFAULT_DATA_FILE_PATH = "data/data.json";
+    private DataLoader dataLoader;
+
+    private FundOverlappingCalculator fundOverlappingCalculator;
 
     private Map<String, Fund> funds;
 
-    public FundRepositoryInMemoryImpl(DataLoader dataLoader) {
-        FundsEntity fundsEntity = dataLoader.loadData(DEFAULT_DATA_FILE_PATH, FundsEntity.class);
+    public FundRepositoryInMemoryImpl(DataLoader dataLoader,
+                                      FundOverlappingCalculator fundOverlappingCalculator,
+                                      @Value("${fund.data.file.path}") String fundDataFilePath) {
+        this.dataLoader = dataLoader;
+        this.fundOverlappingCalculator = fundOverlappingCalculator;
 
-        funds = new HashMap<>();
-        Arrays.stream(fundsEntity.funds()).forEach(fundEntity -> {
+        funds = init(fundDataFilePath);
+    }
+
+    private Map<String, Fund> init(String filePath) {
+        if (!Files.exists(Path.of(filePath))) {
+            return new HashMap<>();
+        }
+
+        FundsEntity fundsEntity = dataLoader.loadData(filePath, FundsEntity.class);
+
+        return Arrays.stream(fundsEntity.funds()).map(fundEntity -> {
             Set<Stock> stocks = Arrays.stream(fundEntity.stocks()).map(Stock::new).collect(Collectors.toSet());
-            funds.put(fundEntity.name(), new Fund(fundEntity.name(), stocks, FundOverlappingCalculatorImpl.getInstance()));
-        });
+            return Map.entry(fundEntity.name(), new Fund(fundEntity.name(), stocks, fundOverlappingCalculator));
+        }).collect(Collectors.toMap(Entry::getKey, Entry::getValue));
     }
 
     @Override
-    public Set<Fund> getFundsByNames(String... fundNames) {
-        Set<String> names = Set.of(fundNames);
+    public LinkedHashSet<Fund> getFundsByNames(String... fundNames) {
+        Set<String> names = new LinkedHashSet<>(Arrays.asList(fundNames));
         return names.stream()
                 .map(name -> funds.get(name))
                 .filter(Objects::nonNull)
-                .collect(Collectors.toSet());
+                .collect(Collectors.toCollection(LinkedHashSet::new));
+    }
+
+    @Override
+    public boolean containAllFunds(String... fundNames) {
+        return funds.keySet().containsAll(List.of(fundNames));
     }
 
     @Override
     public boolean addStocks(@NonNull String fundName, @NonNull Stock... stocks) {
         Fund fund = funds.get(fundName);
+        if (fund == null) {
+            throw new IllegalArgumentException("Fund not found");
+        }
         return fund.addStocks(stocks);
     }
 }

@@ -1,0 +1,8 @@
+fund:
+  data:
+    file:
+      path: "data/data.json"
+sample:
+  input:
+    file:
+      path: "sample_input/input1.txt"

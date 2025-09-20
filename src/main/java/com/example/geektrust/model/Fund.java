@@ -1,6 +1,6 @@
 package com.example.geektrust.model;
 
-import com.example.geektrust.utils.FundOverlappingCalculator;
+import com.example.geektrust.calculator.FundOverlappingCalculator;
 import lombok.NonNull;
 import lombok.Value;
 
@@ -11,7 +11,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Value
-public class Fund implements MutualFund, Cloneable {
+public class Fund {
 
     public static final int DEFAULT_OVERLAPPING_PERCENTAGE_DECIMAL_PLACES = 2;
 
@@ -36,18 +36,11 @@ public class Fund implements MutualFund, Cloneable {
                 .collect(Collectors.toUnmodifiableSet());
     }
 
-    @Override
     public boolean addStocks(@NonNull Stock... stocks) {
         return this.stocks.addAll(List.of(stocks));
     }
 
-    @Override
-    public BigDecimal calculateOverlappingStock(@NonNull MutualFund mutualFund) {
-        return calculator.calculateOverlappingStock(this.getStocks(), mutualFund.getStocks());
-    }
-
-    @Override
-    public Fund clone() {
-        return new Fund(this.getName(), this.getStocks(), this.getCalculator());
+    public BigDecimal calculateOverlappingStock(@NonNull Fund fund) {
+        return calculator.calculateOverlappingStock(this.getStocks(), fund.getStocks());
     }
 }

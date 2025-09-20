@@ -1,6 +1,6 @@
 package com.example.geektrust.model;
 
-import com.example.geektrust.utils.FundOverlappingCalculatorImpl;
+import com.example.geektrust.calculator.FundOverlappingCalculatorImpl;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -148,41 +148,5 @@ class FundTest {
         }
     }
 
-    @Nested
-    @DisplayName("clone")
-    class CloneTest {
 
-        @Test
-        @DisplayName("clones Fund with stocks correctly")
-        void cloneWithStocks_returnsCorrectCopy() {
-            Fund original = new Fund("Test Fund", Set.of(new Stock("Stock 1")), FundOverlappingCalculatorImpl.getInstance());
-            Fund cloned = original.clone();
-
-            assertEquals(original.getName(), cloned.getName());
-            assertEquals(original.getStocks(), cloned.getStocks());
-            assertEquals(original.getCalculator(), cloned.getCalculator());
-        }
-
-        @Test
-        @DisplayName("clones Fund without stocks correctly")
-        void cloneWithoutStocks_returnsCorrectCopy() {
-            Fund original = new Fund("Test Fund", FundOverlappingCalculatorImpl.getInstance());
-            Fund cloned = original.clone();
-
-            assertEquals(original.getName(), cloned.getName());
-            assertTrue(cloned.getStocks().isEmpty());
-            assertEquals(original.getCalculator(), cloned.getCalculator());
-        }
-
-        @Test
-        @DisplayName("cloned Fund is independent from original")
-        void clonedFund_isIndependentFromOriginal() {
-            Fund original = new Fund("Test Fund", Set.of(new Stock("Stock 1")), FundOverlappingCalculatorImpl.getInstance());
-            Fund cloned = original.clone();
-
-            cloned.addStocks(new Stock("Stock 2"));
-
-            assertNotEquals(original.getStocks(), cloned.getStocks());
-        }
-    }
 }

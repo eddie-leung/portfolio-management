@@ -1,5 +1,6 @@
 package com.example.geektrust.repository;
 
+import com.example.geektrust.calculator.FundOverlappingCalculator;
 import com.example.geektrust.entity.FundEntity;
 import com.example.geektrust.entity.FundsEntity;
 import com.example.geektrust.model.Fund;
@@ -8,37 +9,40 @@ import com.example.geektrust.utils.DataLoader;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
-import static org.mockito.MockitoAnnotations.openMocks;
 
+@ExtendWith(MockitoExtension.class)
 class FundRepositoryInMemoryImplTest {
 
     @Mock
     private DataLoader dataLoader;
 
+    @Mock
+    private FundOverlappingCalculator fundOverlappingCalculator;
+
     private FundRepositoryInMemoryImpl repository;
 
     @BeforeEach
     void setUp() {
-        try (AutoCloseable mocks = openMocks(this)) {
-            when(dataLoader.loadData(any(), eq(FundsEntity.class))).thenReturn(
-                    new FundsEntity(
-                            new FundEntity("FUND1", new String[]{"STOCK1", "STOCK2"}),
-                            new FundEntity("FUND2", new String[]{"STOCK2", "STOCK3"}),
-                            new FundEntity("FUND3", new String[]{"STOCK2", "STOCK4"})
-                    )
-            );
-            repository = new FundRepositoryInMemoryImpl(dataLoader);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        when(dataLoader.loadData(any(), eq(FundsEntity.class))).thenReturn(
+                new FundsEntity(
+                        new FundEntity("FUND1", new String[]{"STOCK1", "STOCK2"}),
+                        new FundEntity("FUND2", new String[]{"STOCK2", "STOCK3"}),
+                        new FundEntity("FUND3", new String[]{"STOCK2", "STOCK4"})
+                ));
+
+        repository = new FundRepositoryInMemoryImpl(dataLoader, fundOverlappingCalculator, "data/data.json");
     }
 
     @Nested
@@ -87,22 +91,21 @@ class FundRepositoryInMemoryImplTest {
         }
 
         @Test
-        void shouldReturnFalse_whenFundDoesNotExist() {
-            boolean result = repository.addStocks("INVALID_FUND", new Stock("STOCK1"));
-            assertFalse(result);
+        void shouldThrowIllegalArgumentException_whenFundDoesNotExist() {
+            assertThrows(IllegalArgumentException.class, () ->
+                    repository.addStocks("INVALID_FUND", new Stock("STOCK1")));
         }
 
         @Test
-        void shouldThrowNullPointerException_whenFundNameIsNull() {
-            assertThrows(NullPointerException.class, () ->
+        void shouldThrowIllegalArgumentException_whenFundNameIsNull() {
+            assertThrows(IllegalArgumentException.class, () ->
                     repository.addStocks(null, new Stock("STOCK1")));
         }
 
         @Test
-        void shouldThrowNullPointerException_whenStocksArrayIsNull() {
-            assertThrows(NullPointerException.class, () ->
+        void shouldThrowIllegalArgumentException_whenStocksArrayIsNull() {
+            assertThrows(IllegalArgumentException.class, () ->
                     repository.addStocks("FUND1", (Stock[]) null));
         }
-
     }
 }

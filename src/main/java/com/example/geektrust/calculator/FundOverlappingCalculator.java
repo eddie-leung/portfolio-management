@@ -1,4 +1,4 @@
-package com.example.geektrust.utils;
+package com.example.geektrust.calculator;
 
 import com.example.geektrust.model.Stock;
 import lombok.NonNull;

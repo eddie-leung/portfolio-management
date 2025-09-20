@@ -22,7 +22,7 @@ class StockTest {
                     assertThrows(IllegalArgumentException.class, () -> stock.isOverlapping(null));
 
             assertEquals(
-                    "overlappableStock is marked non-null but is null",
+                    "overlappable is marked non-null but is null",
                     ex.getMessage()
             );
         }
@@ -30,8 +30,8 @@ class StockTest {
         @Test
         @DisplayName("returns true when names match exactly")
         void givenSameName_thenReturnsTrue() {
-            OverlappableStock stock1 = new Stock("Test Stock 1");
-            OverlappableStock stock2 = new Stock("Test Stock 1");
+            Overlappable stock1 = new Stock("Test Stock 1");
+            Overlappable stock2 = new Stock("Test Stock 1");
 
             assertTrue(stock1.isOverlapping(stock2));
             assertTrue(stock2.isOverlapping(stock1));
@@ -41,7 +41,7 @@ class StockTest {
         @DisplayName("returns false when names differ")
         void givenDifferentName_thenReturnsFalse() {
             Stock stock = new Stock("Test Stock 1");
-            OverlappableStock other = new Stock("Test Stock 2");
+            Overlappable other = new Stock("Test Stock 2");
 
             boolean actualResult = stock.isOverlapping(other);
 
