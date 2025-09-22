@@ -1,6 +1,5 @@
-package com.example.geektrust.utils;
+package com.example.geektrust.calculator;
 
-import com.example.geektrust.calculator.FundOverlappingCalculatorImpl;
 import com.example.geektrust.model.Stock;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;

@@ -1,5 +1,6 @@
 package com.example.geektrust.io.request.handler;
 
+import com.example.geektrust.io.UserOutput;
 import com.example.geektrust.io.request.Request;
 import com.example.geektrust.service.PortfolioManager;
 import org.junit.jupiter.api.DisplayName;
@@ -39,8 +40,8 @@ class AddStockRequestHandlerTest {
         givenFundNotExist();
         AddStockRequestHandler handler = new AddStockRequestHandler(portfolioManager);
 
-        assertThrows(IllegalArgumentException.class, () -> handler.handle(
-                Request.of(new String[] {"ADD_STOCK", "Test Fund", "Test Stock 1", "Test Stock 2"})));
+        assertThrows(IllegalArgumentException.class,
+                () -> handler.handle(Request.of("ADD_STOCK", "Test Fund", "Test Stock 1", "Test Stock 2")));
 
         verify(portfolioManager, never()).addStock(anyString(), any(String[].class));
     }

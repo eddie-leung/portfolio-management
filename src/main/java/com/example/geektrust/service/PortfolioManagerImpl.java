@@ -18,9 +18,9 @@ public class PortfolioManagerImpl implements PortfolioManager {
 
     private final Portfolio portfolio = new Portfolio();
 
-    private FundRepository fundRepository;
+    private final FundRepository fundRepository;
 
-    private FundOverlappingCalculator fundOverlappingCalculator;
+    private final FundOverlappingCalculator fundOverlappingCalculator;
 
     @Override
     public void addStock(String fundName, String... stockNames) {
@@ -47,5 +47,10 @@ public class PortfolioManagerImpl implements PortfolioManager {
     @Override
     public boolean containAllFunds(String... fundNames) {
         return fundRepository.containAllFunds(fundNames);
+    }
+
+    @Override
+    public Portfolio getPortfolio() {
+        return portfolio;
     }
 }

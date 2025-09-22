@@ -2,11 +2,15 @@ package com.example.geektrust.io;
 
 import com.example.geektrust.io.request.Request;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import java.io.FileNotFoundException;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class UserIOImplTest {
@@ -19,7 +23,8 @@ class UserIOImplTest {
     }
 
     @Test
-    void nextRequest() {
+    @DisplayName("should construct requests from input file")
+    void shouldConstructRequestsFromFile() {
         Request request1 = userIO.nextRequest();
         Request request2 = userIO.nextRequest();
         Request request3 = userIO.nextRequest();
@@ -47,7 +52,8 @@ class UserIOImplTest {
     }
 
     @Test
-    void hasMoreRequest() {
+    @DisplayName("should return true when there are more requests to process")
+    void shouldReturnTrueWhenThereAreMoreRequestsToProcess() {
         assertTrue(userIO.hasMoreRequest());
         userIO.nextRequest();
         assertTrue(userIO.hasMoreRequest());
@@ -61,5 +67,15 @@ class UserIOImplTest {
         assertTrue(userIO.hasMoreRequest());
         userIO.nextRequest();
         assertFalse(userIO.hasMoreRequest());
+    }
+
+    @Test
+    @DisplayName("should throw FileNotFoundException when input file does not exist")
+    void shouldThrowFileNotFoundExceptionWhenInputFileDoesNotExist() {
+        String invalidInputFilePath = "sample_input/invalid_input.txt";
+        FileNotFoundException actualResult = assertThrows(FileNotFoundException.class,
+                () -> new UserIOImpl(invalidInputFilePath));
+
+        assertEquals("Input file does not exist: " + invalidInputFilePath, actualResult.getMessage());
     }
 }

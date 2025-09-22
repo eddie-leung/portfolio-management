@@ -1,6 +1,8 @@
 package com.example.geektrust.service;
 
 import com.example.geektrust.model.CalculateOverlappingStockOutcome;
+import com.example.geektrust.model.Portfolio;
+
 import java.util.List;
 
 public interface PortfolioManager {
@@ -11,4 +13,6 @@ public interface PortfolioManager {
     List<CalculateOverlappingStockOutcome> calculateOverlappingStocks(String... fundNames);
 
     boolean containAllFunds(String... fundNames);
+
+    Portfolio getPortfolio();
 }

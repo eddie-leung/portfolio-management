@@ -37,7 +37,7 @@ class CalculateOverlapRequestHandlerTest {
         CalculateOverlappingStockOutcome outcome = new CalculateOverlappingStockOutcome(new Fund("Fund 1"), new Fund(inputFundName),
                 BigDecimal.ONE);
 
-        givenFundExist();
+        givenFundExist(true);
         givenOverlappingOutcome(outcome);
 
         CalculateOverlapRequestHandler handler = new CalculateOverlapRequestHandler(portfolioManager, userIO);
@@ -62,7 +62,7 @@ class CalculateOverlapRequestHandlerTest {
         CalculateOverlappingStockOutcome outcome4 = new CalculateOverlappingStockOutcome(new Fund("Fund 2"), new Fund(inputFundName2),
                 BigDecimal.valueOf(0.4567));
 
-        givenFundsExist();
+        givenFundsExist(true);
         givenOverlappingOutcomes(outcome1, outcome2, outcome3, outcome4);
 
         CalculateOverlapRequestHandler handler = new CalculateOverlapRequestHandler(portfolioManager, userIO);
@@ -79,20 +79,21 @@ class CalculateOverlapRequestHandlerTest {
     @Test
     @DisplayName("should throw IllegalArgumentException when calculating overlapping percentage for a non-existing fund")
     void shouldThrowIllegalArgumentExceptionWhenCalculatingOverlapForANonExistingFund() {
-        givenFundNotExist();
+        givenFundExist(false);
         CalculateOverlapRequestHandler handler = new CalculateOverlapRequestHandler(portfolioManager, userIO);
 
-        assertThrows(IllegalArgumentException.class, () -> handler.handle(Request.of(new String[] {"CALCULATE_OVERLAP", "Fund 1"})));
+        assertThrows(IllegalArgumentException.class,
+                () -> handler.handle(Request.of("CALCULATE_OVERLAP", "Fund 1")));
 
         verify(portfolioManager, never()).calculateOverlappingStocks(anyString());
     }
 
-    private void givenFundExist() {
-        when(portfolioManager.containAllFunds(anyString())).thenReturn(true);
+    private void givenFundExist(boolean doesExist) {
+        when(portfolioManager.containAllFunds(anyString())).thenReturn(doesExist);
     }
 
-    private void givenFundsExist() {
-        when(portfolioManager.containAllFunds(any(String[].class))).thenReturn(true);
+    private void givenFundsExist(boolean doExist) {
+        when(portfolioManager.containAllFunds(any(String[].class))).thenReturn(doExist);
     }
 
     private void givenOverlappingOutcome(CalculateOverlappingStockOutcome calculateOverlappingStockOutcome) {
@@ -101,9 +102,5 @@ class CalculateOverlapRequestHandlerTest {
 
     private void givenOverlappingOutcomes(CalculateOverlappingStockOutcome... calculateOverlappingStockOutcomes) {
         when(portfolioManager.calculateOverlappingStocks(any(String[].class))).thenReturn(List.of(calculateOverlappingStockOutcomes));
-    }
-
-    private void givenFundNotExist() {
-        when(portfolioManager.containAllFunds(anyString())).thenReturn(false);
     }
 }

@@ -23,7 +23,7 @@ public class UserIOImpl implements UserIO {
         Path path = Paths.get(pathString);
 
         if (!Files.exists(path)) {
-            throw new FileNotFoundException(pathString);
+            throw new FileNotFoundException("Input file does not exist: " + pathString);
         }
 
         scanner = new Scanner(Files.newInputStream(path));

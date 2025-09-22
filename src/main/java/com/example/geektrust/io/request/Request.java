@@ -21,7 +21,7 @@ public class Request {
         this.parameters = parameters;
     }
 
-    public static Request of(String[] requestComponents) {
+    public static Request of(String... requestComponents) {
         if (requestComponents == null || requestComponents.length == 0) {
             throw new IllegalArgumentException(UserOutput.INVALID_REQUEST.getText());
         }
