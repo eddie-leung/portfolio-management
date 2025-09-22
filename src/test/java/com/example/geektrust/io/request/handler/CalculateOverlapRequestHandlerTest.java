@@ -42,7 +42,7 @@ class CalculateOverlapRequestHandlerTest {
 
         CalculateOverlapRequestHandler handler = new CalculateOverlapRequestHandler(portfolioManager, userIO);
 
-        handler.handle(Request.of(new String[] {"CALCULATE_OVERLAP", inputFundName}));
+        handler.handle(Request.of("CALCULATE_OVERLAP", inputFundName));
 
         verify(portfolioManager).calculateOverlappingStocks(inputFundName);
         verify(userIO).displayMessage(outcome.fundInput().getName() + " " + outcome.fundInPortfolio().getName() + " 100.00%");
@@ -67,7 +67,7 @@ class CalculateOverlapRequestHandlerTest {
 
         CalculateOverlapRequestHandler handler = new CalculateOverlapRequestHandler(portfolioManager, userIO);
 
-        handler.handle(Request.of(new String[] {"CALCULATE_OVERLAP", inputFundName1, inputFundName2}));
+        handler.handle(Request.of("CALCULATE_OVERLAP", inputFundName1, inputFundName2));
 
         verify(portfolioManager).calculateOverlappingStocks(inputFundName1, inputFundName2);
         verify(userIO).displayMessage(outcome1.fundInput().getName() + " " + outcome1.fundInPortfolio().getName() + " 12.34%");

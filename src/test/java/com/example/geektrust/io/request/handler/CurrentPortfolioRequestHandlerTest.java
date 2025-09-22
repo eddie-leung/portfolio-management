@@ -1,6 +1,5 @@
 package com.example.geektrust.io.request.handler;
 
-import com.example.geektrust.io.UserOutput;
 import com.example.geektrust.io.request.Request;
 import com.example.geektrust.service.PortfolioManager;
 import org.junit.jupiter.api.DisplayName;

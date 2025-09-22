@@ -14,8 +14,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
-import java.math.MathContext;
-import java.math.RoundingMode;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -33,8 +31,6 @@ class PortfolioManagerImplTest {
     private FundRepository fundRepository;
 
     private PortfolioManagerImpl portfolioManager;
-
-    private MathContext mathContext = new MathContext(4, RoundingMode.HALF_UP);
 
     private final Fund fund1 = new Fund("Fund 1", Set.of(new Stock("STOCK_1"), new Stock("STOCK_2"), new Stock("STOCK_3")));
     private final Fund fund2 = new Fund("Fund 2", Set.of(new Stock("STOCK_3"), new Stock("STOCK_4")));
