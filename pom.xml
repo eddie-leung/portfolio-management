@@ -19,6 +19,7 @@
         <jackson.databind.version>2.20.0</jackson.databind.version>
         <junit.jupiter.api.version>5.7.2</junit.jupiter.api.version>
         <mockito.version>5.7.0</mockito.version>
+        <maven.compiler.plugin.version>3.14.0</maven.compiler.plugin.version>
         <start.class>com.example.geektrust.PortfolioManagementApp</start.class>
     </properties>
 
@@ -118,6 +119,22 @@
                     <argLine>${argLine} -XX:+EnableDynamicAgentLoading -Xshare:off</argLine>
                 </configuration>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven.compiler.plugin.version}</version>
+                <configuration>
+                    <release>${java.version}</release>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+
             <!-- Code coverage plugin. Use only if you are adding unit tests. Do not change any of the values in the entries below -->
 			<plugin>
 				<groupId>org.jacoco</groupId>
