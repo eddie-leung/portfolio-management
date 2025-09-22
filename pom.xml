@@ -20,7 +20,7 @@
         <junit.jupiter.api.version>5.7.2</junit.jupiter.api.version>
         <mockito.version>5.7.0</mockito.version>
         <maven.compiler.plugin.version>3.14.0</maven.compiler.plugin.version>
-        <start.class>com.example.geektrust.PortfolioManagementApp</start.class>
+        <start.class>com.fabricgroup.portfoliomanagement.PortfolioManagementApp</start.class>
     </properties>
 
     <parent>
