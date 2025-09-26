@@ -20,6 +20,7 @@
         <junit.jupiter.api.version>5.7.2</junit.jupiter.api.version>
         <mockito.version>5.7.0</mockito.version>
         <maven.compiler.plugin.version>3.14.0</maven.compiler.plugin.version>
+        <maven.clean.plugin.version>3.2.0</maven.clean.plugin.version>
         <start.class>com.fabricgroup.portfoliomanagement.PortfolioManagementApp</start.class>
     </properties>
 
@@ -53,12 +54,6 @@
             <version>${spring.boot.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-surefire-plugin</artifactId>
-            <version>${maven.surefire.plugin.version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
             <version>${mockito.version}</version>
@@ -82,6 +77,11 @@
                         </goals>
                     </execution>
                 </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-clean-plugin</artifactId>
+                <version>${maven.clean.plugin.version}</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
